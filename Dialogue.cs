@@ -1,3 +1,6 @@
+two components version
+
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,38 +8,34 @@ using TMPro;
 
 public class Dialogue : MonoBehaviour
 {
-    [Header("UI Element")]
-    public TextMeshProUGUI dialogueText; 
-
-    [Header("Dialogue Data")]
+    public TextMeshProUGUI textComponent1, textComponent2;
     public string[] lines;
-
-    [Header("Timings")]
-    public float textSpeed = 0.03f;
-    public float autoAdvanceDelay = 2.0f; 
-
-    private int index;
-
+    public string[] char_name;
+    public float textSpeed;
+    int index;
+    // Start is called before the first frame update
     void Start()
     {
-        dialogueText.text = string.Empty;
+        textComponent1.text = string.Empty;
+        textComponent2.text = string.Empty;
         startDialogue();
     }
 
+    // Update is called once per frame
     void Update()
     {
+
         if (Input.GetMouseButtonDown(0))
         {
-            if (dialogueText.text == lines[index])
+
+            if (textComponent2.text == lines[index])
             {
-                StopAllCoroutines();
                 NextLine();
             }
             else
             {
                 StopAllCoroutines();
-                dialogueText.text = lines[index];
-                StartCoroutine(WaitAndAdvance());
+                textComponent2.text = lines[index];
             }
         }
     }
@@ -44,6 +43,7 @@ public class Dialogue : MonoBehaviour
     void startDialogue()
     {
         index = 0;
+        textComponent1.text = char_name[index];
         StartCoroutine(lineIterator());
     }
 
@@ -51,18 +51,9 @@ public class Dialogue : MonoBehaviour
     {
         foreach (char c in lines[index].ToCharArray())
         {
-            dialogueText.text += c;
+            textComponent2.text += c;
             yield return new WaitForSeconds(textSpeed);
         }
-
-        yield return new WaitForSeconds(autoAdvanceDelay);
-        NextLine();
-    }
-
-    IEnumerator WaitAndAdvance()
-    {
-        yield return new WaitForSeconds(autoAdvanceDelay);
-        NextLine();
     }
 
     void NextLine()
@@ -70,12 +61,13 @@ public class Dialogue : MonoBehaviour
         if (index < lines.Length - 1)
         {
             index++;
-            dialogueText.text = string.Empty;
+            textComponent1.text = char_name[index];
+            textComponent2.text = string.Empty;
             StartCoroutine(lineIterator());
         }
         else
         {
-            gameObject.SetActive(false); 
+            gameObject.SetActive(false);
         }
     }
 }
